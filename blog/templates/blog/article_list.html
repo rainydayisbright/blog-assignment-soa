@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Document</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap');
+
+    body {
+        font-family: 'Prompt', sans-serif;
+        background-color: #f9fbfd;
+        color: #0d1a26;
+        margin: 30px auto;
+        max-width: 900px;
+        padding: 0 15px;
+    }
+
+    h1 {
+        text-align: left;
+        font-weight: 600;
+        font-size: 2.4rem;
+        color: #0077cc;
+        margin-bottom: 30px;
+        border-left: 4px solid #0077cc;
+        padding-left: 12px;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    li {
+        padding: 18px 20px;
+        border-bottom: 1px solid #d9e6f6;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        transition: background-color 0.15s ease-in-out;
+    }
+
+    li:hover {
+        background-color: #eaf4fe;
+    }
+
+    a {
+        color: #0077cc;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: color 0.2s ease-in-out;
+    }
+
+    a:hover {
+        color: #005fa3;
+        text-decoration: underline;
+    }
+
+    .author-link {
+        font-weight: 400;
+        color: #4a5c6b;
+        font-size: 1rem;
+        margin-left: 4px;
+    }
+
+    .author-link:hover {
+        color: #0077cc;
+    }
+
+    .published-date {
+        color: #7a8a9e;
+        font-size: 0.9rem;
+        font-style: normal;
+        margin-left: auto;
+        white-space: nowrap;
+    }
+
+    /* Responsive สำหรับมือถือ */
+    @media (max-width: 600px) {
+        li {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .published-date {
+            margin-left: 0;
+            margin-top: 6px;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+    {% block content %}
+
+    <h1>บทความทั้งหมด</h1>
+
+    {% for article in articles %}
+<li>
+    <a href="{% url 'blog:article_detail' article.pk %}">
+        {{ article.title }}</a> - โดย <a href="{% url 'blog:author_detail' article.author.pk %}">
+        {{ article.author.name }}</a> 
+        ({{ article.published_date|date:"d/m/Y" }})
+</li>
+{% endfor %}
+</ul>
+{% endblock %}
+<ul>
+</body>
+</html>
